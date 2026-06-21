@@ -1,0 +1,109 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>平均律显微镜</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="ribbon">
+        <div class="product-title">平均律显微镜</div>
+        <div class="ribbon-group">
+          <button id="newScoreBtn" type="button">新建</button>
+          <button id="saveScoreBtn" type="button">保存</button>
+          <button id="saveAsScoreBtn" type="button">另存为</button>
+          <button id="deleteScoreBtn" type="button">删除</button>
+        </div>
+        <div class="ribbon-group">
+          <button id="playBtn" type="button">播放</button>
+          <button id="stopBtn" type="button">停止</button>
+        </div>
+        <div class="ribbon-group">
+          <button id="addMeasureBtn" type="button">加4小节</button>
+          <button id="removeMeasureBtn" type="button">删末4节</button>
+        </div>
+        <div id="statusText" class="status-text">就绪</div>
+      </header>
+
+      <main class="workspace">
+        <aside class="pane sidebar">
+          <div class="pane-title">谱库</div>
+          <div id="scoreList" class="score-list"></div>
+        </aside>
+
+        <section class="pane score-pane">
+          <div class="pane-title">格子谱</div>
+          <div class="score-controls">
+            <label>
+              曲名
+              <input id="titleInput" type="text" />
+            </label>
+            <label>
+              平均律
+              <select id="edoSelect">
+                <option value="12">12EDO</option>
+                <option value="19">19EDO</option>
+                <option value="31">31EDO</option>
+                <option value="53" selected>53EDO</option>
+              </select>
+            </label>
+            <label>
+              根音
+              <select id="rootSelect">
+                <option>C3</option>
+                <option>G3</option>
+                <option>A3</option>
+                <option selected>C4</option>
+                <option>D4</option>
+                <option>E4</option>
+                <option>F4</option>
+                <option>G4</option>
+                <option>A4</option>
+                <option>C5</option>
+              </select>
+            </label>
+            <label>
+              速度
+              <input id="tempoInput" type="number" min="30" max="240" step="1" />
+            </label>
+            <label>
+              音色
+              <select id="waveformSelect">
+                <option value="piano" selected>piano</option>
+                <option value="sine">sine</option>
+                <option value="triangle">triangle</option>
+              </select>
+            </label>
+          </div>
+          <div class="score-note">
+            每格一拍，四格一小节。格内用空格自动等分：1 1 是两个八分音符，1 r 是响半拍停半拍，和弦用 +，例如 1 2+17+31。数字按当前平均律解释。
+          </div>
+          <div id="measureGrid" class="measure-grid"></div>
+          <div id="errorPanel" class="error-panel" aria-live="polite"></div>
+        </section>
+
+        <aside class="pane info-pane">
+          <div class="pane-title">音高信息</div>
+          <dl id="infoPanel" class="info-grid"></dl>
+        </aside>
+      </main>
+
+      <footer class="keyboard-pane">
+        <div class="keyboard-head">
+          <span id="keyboardTitle">53EDO 键盘</span>
+          <div class="keyboard-tools">
+            <span id="keyboardHint">0 - 52</span>
+            <button id="keyboardRangeBtn" type="button">显示上下各一八度</button>
+          </div>
+        </div>
+        <div id="keyboardNote" class="keyboard-note"></div>
+        <div id="edoKeyboard" class="keyboard" aria-label="EDO 键盘"></div>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
+

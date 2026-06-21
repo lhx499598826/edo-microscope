@@ -1,0 +1,7 @@
+﻿%SystemDrive%/
+*.zip
+*.docx
+~$*.docx
+编曲语法说明书.md
+.DS_Store
+Thumbs.db
