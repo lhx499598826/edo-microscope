@@ -12,6 +12,7 @@
         <div class="product-title">平均律显微镜</div>
         <div class="ribbon-group">
           <button id="newScoreBtn" type="button">新建</button>
+          <button id="importScoreBtn" type="button">导入文本谱</button>
           <button id="saveScoreBtn" type="button">保存</button>
           <button id="saveAsScoreBtn" type="button">另存为</button>
           <button id="deleteScoreBtn" type="button">删除</button>
@@ -102,6 +103,16 @@
         <div id="edoKeyboard" class="keyboard" aria-label="EDO 键盘"></div>
       </footer>
     </div>
+
+    <dialog id="importDialog" class="import-dialog">
+      <div class="dialog-title">导入文本谱</div>
+      <textarea id="importText" spellcheck="false" placeholder="Title: 玻璃缝隙里的大三度&#10;EDO: 53&#10;Root: C4&#10;Tempo: 78&#10;&#10;0 9 | 17 18 | 22 | 31&#10;39 40 | 31 30 | 22 17 | 9 r"></textarea>
+      <div class="dialog-note">每行是一小节，竖线 | 分 4 拍；格内空格会等分一拍，+ 表示和弦。导入会替换当前谱面，保存后才写入谱库。</div>
+      <div class="dialog-actions">
+        <button id="importCancelBtn" type="button">取消</button>
+        <button id="importConfirmBtn" type="button">导入</button>
+      </div>
+    </dialog>
 
     <script src="app.js"></script>
   </body>
