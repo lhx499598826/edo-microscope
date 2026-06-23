@@ -53,6 +53,12 @@ button:active {
   background: #e6eefb;
 }
 
+button:disabled {
+  color: #999999;
+  background: #f0f0f0;
+  cursor: not-allowed;
+}
+
 .app {
   display: grid;
   grid-template-rows: 48px minmax(0, 1fr) 178px;
