@@ -240,6 +240,11 @@ button:disabled {
   font-size: 15px;
 }
 
+.cell-input.selected-cell:not(.invalid) {
+  border-color: #9db7df;
+  box-shadow: inset 0 0 0 1px #d6e4f8;
+}
+
 .cell-input.invalid {
   border-color: var(--danger);
   background: #fff7f7;
